@@ -16,4 +16,4 @@ https://ai.studio/apps/6ff6b893-fb73-4498-a3f9-1da42774c37a
    `npm install`
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
-   `npm run dev`
+   `npm run dev`# DENTAL-PROCEDURES
