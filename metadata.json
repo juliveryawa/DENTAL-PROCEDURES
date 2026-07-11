@@ -1,0 +1,1 @@
+{"name":"ConsentFlow","description":"A secure clinic form signer for Dental Procedures where patients complete registration, select dental consent documents, sign electronically, and export time-stamped certified PDFs.","requestFramePermissions":[],"majorCapabilities":["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]}
