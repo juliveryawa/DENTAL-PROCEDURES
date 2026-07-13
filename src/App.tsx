@@ -294,6 +294,11 @@ export default function App() {
       });
 
       if (!response.ok) {
+        if (response.status === 403) {
+          const errData = await response.json();
+          alert(errData.error || 'Access Denied: Your Google account is not authorized to submit data to this spreadsheet. Please contact your administrator.');
+          return;
+        }
         throw new Error('Failed to save to Google Sheets');
       }
 

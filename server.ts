@@ -181,6 +181,13 @@ async function startServer() {
       }
 
       const { name, email, services, signed } = req.body;
+      
+      // Explicitly restrict access to only these emails
+      const allowedEmails = ['marketing@8pm.biz', 'julivermagayon12@gmail.com', 'fijo.angelo@gmail.com'];
+      if (email && !allowedEmails.includes(email.toLowerCase())) {
+        return res.status(403).json({ error: "Access Denied: Your Google account is not authorized to submit data to this spreadsheet." });
+      }
+
       const SPREADSHEET_ID = '1nlW4FsIXY28IWofdC4i1sj1-pl3k2skOGSv-WLE-kcg';
 
       const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/Sheet1!A1:append?valueInputOption=USER_ENTERED`, {
@@ -203,7 +210,7 @@ async function startServer() {
       const data = await response.json();
       res.json(data);
     } catch (e: any) {
-      console.error(e);
+      console.error("Error appending to sheets:", e);
       res.status(500).json({ error: e.message });
     }
   });
